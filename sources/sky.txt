@@ -1,0 +1,14 @@
+---
+url: https://science.nasa.gov/earth/earth-atmosphere/why-is-the-sky-blue/
+title: Why the sky is blue
+---
+Sunlight looks white but is actually a mixture of all the colors of the rainbow.
+As sunlight travels through the atmosphere it collides with molecules of nitrogen and oxygen.
+This scattering is called Rayleigh scattering, named after the physicist Lord Rayleigh.
+Rayleigh scattering affects short wavelengths much more strongly than long wavelengths.
+Blue light has a shorter wavelength than red light, so it scatters in every direction far more often.
+When you look at the sky away from the sun, you see blue light that has been scattered toward your eyes.
+Violet light scatters even more than blue, but the sun emits less violet and our eyes are less sensitive to it.
+At sunset the light passes through more atmosphere, so most of the blue is scattered out and reds and oranges remain.
+The ocean looks blue for a related but different reason involving absorption and reflection.
+Tiny particles such as smoke or dust can scatter all wavelengths and make the sky look hazy or white.

@@ -1,0 +1,16 @@
+---
+url: https://www.medicare.gov/publications/10050-medicare-and-you.pdf
+title: Medicare Advantage and Original Medicare
+---
+Original Medicare has two parts: Part A for hospital care and Part B for medical care and supplies.
+Part A is usually premium-free if the person or their spouse paid Medicare taxes for enough years.
+Part B has a monthly premium that most people pay.
+Original Medicare allows care from any provider that accepts Medicare, without network restrictions.
+Medicare Advantage is a private plan that provides Part A and Part B benefits and often includes drug coverage.
+Advantage plans usually use provider networks and may require referrals for specialists.
+Advantage plans often include dental, vision, or hearing benefits that Original Medicare does not cover.
+A person must continue paying the Part B premium after joining a Medicare Advantage plan.
+Advantage plans can change their networks and costs each year, so members should review the annual notice.
+Original Medicare generally does not cover prescription drugs unless a separate Part D plan is added.
+A Medigap policy can be used with Original Medicare to help pay copayments and deductibles.
+The best choice depends on how often the person sees specialists and whether they prefer a network.

@@ -1,0 +1,16 @@
+---
+url: https://www.nccih.nih.gov/health/using-dietary-supplements-wisely
+title: Supplements and blood pressure medication
+---
+Blood pressure medication can interact with supplements, so the prescribing clinician should review the full list.
+Some supplements can lower blood pressure and add to the effect of antihypertensive drugs.
+Others can raise blood pressure or make a medication less effective.
+Grapefruit products, some herbal extracts, and high doses of certain vitamins can affect how drugs are processed.
+Saint John's wort reduces the effectiveness of many prescription medicines and is particularly risky with some drugs.
+Potassium supplements can interact with ACE inhibitors and potassium-sparing diuretics.
+Licorice root can raise blood pressure and reduce the effect of some blood pressure medicines.
+A pharmacist can screen supplements for interactions with a medication list.
+Product labels do not always list every active ingredient or the amount of each compound.
+Any supplement that starts before or after a medication change should be reported to the clinician.
+Serious symptoms such as dizziness, weakness, or fainting should be evaluated rather than attributed to a supplement.
+No supplement should replace a prescribed blood pressure medication without medical advice.

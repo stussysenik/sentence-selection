@@ -1,0 +1,5 @@
+{
+  "name": "@poc/core",
+  "private": true,
+  "type": "module"
+}

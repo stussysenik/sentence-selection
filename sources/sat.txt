@@ -1,0 +1,16 @@
+---
+url: https://satsuite.collegeboard.org/sat
+title: Preparing for the SAT
+---
+The SAT is a standardized college admissions test administered by the College Board.
+The test measures reading, writing, and math skills that students build through high school coursework.
+The digital SAT is taken on a computer and is divided into modules for reading and writing and for math.
+Students can practice with official tests available in the College Board's Bluebook application.
+A study plan should include timed practice sections and a review of missed questions.
+The score report shows section scores and provides information about strengths and weaknesses.
+Students can send scores to colleges as part of the application process.
+Many colleges accept either SAT or ACT scores, and some have made tests optional.
+Test accommodations are available for eligible students and must be requested in advance.
+Registering early gives students access to more test centers and dates.
+Strong reading skills come from regular practice with complex texts, not from memorizing vocabulary in isolation.
+Reviewing the reasons for incorrect answers is more useful than taking tests without analyzing them.

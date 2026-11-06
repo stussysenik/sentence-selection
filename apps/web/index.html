@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Retrieval</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ink: #000;
+    --surface: #fff;
+    --hairline: #e5e5e5;
+    --muted: #6b6b6b;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font: 400 16px/1.55 var(--sans);
+  }
+
+  button, textarea { font: inherit; color: inherit; }
+  a { color: inherit; }
+  ::selection { background: var(--ink); color: var(--surface); }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 24px;
+    top: 12px;
+    z-index: 30;
+    padding: 8px 12px;
+    background: var(--ink);
+    color: var(--surface);
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible { transform: translateY(0); }
+
+  .masthead { border-bottom: 1px solid var(--hairline); }
+
+  .masthead-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .wordmark {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+  }
+
+  .toggles { display: flex; gap: 8px; }
+
+  .toggle {
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    font: 500 12px/1 var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 120ms linear, color 120ms linear, border-color 120ms linear;
+  }
+
+  .toggle:hover:not(:disabled) { border-color: var(--ink); }
+
+  .toggle[aria-pressed="true"],
+  .toggle[aria-expanded="true"] {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+
+  .toggle:disabled {
+    color: var(--muted);
+    border-color: var(--hairline);
+    cursor: not-allowed;
+  }
+
+  .shell {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  .ask { padding-top: 64px; }
+
+  .label {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font: 500 11px/1 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ask .label { color: var(--ink); }
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 112px;
+    max-height: 40vh;
+    padding: 16px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--surface);
+    font-size: 16px;
+    line-height: 1.5;
+    resize: none;
+    overflow-y: hidden;
+  }
+
+  textarea::placeholder { color: var(--muted); }
+
+  .ask-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .primary {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 120ms linear, color 120ms linear, border-color 120ms linear;
+  }
+
+  .primary:disabled {
+    background: var(--surface);
+    color: var(--muted);
+    border-color: var(--hairline);
+    cursor: not-allowed;
+  }
+
+  .hint {
+    font: 12px/1 var(--mono);
+    color: var(--muted);
+  }
+
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 20px;
+  }
+
+  .chip {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .results-block { margin-top: 56px; }
+
+  .results { outline: none; }
+
+  .progress {
+    height: 2px;
+    margin-bottom: 24px;
+    background: var(--hairline);
+    overflow: hidden;
+  }
+
+  .progress span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: var(--ink);
+    animation: sweep 1s linear infinite;
+  }
+
+  @keyframes sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(150%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress span { animation: none; width: 100%; opacity: 0.3; }
+  }
+
+  .result { padding: 0; }
+
+  .result + .result {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .result-head {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 8px;
+    align-items: baseline;
+    margin-bottom: 16px;
+  }
+
+  .result-index {
+    font: 400 12px/1 var(--mono);
+    color: var(--muted);
+  }
+
+  .result-head h2 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .sentences {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .sentence {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .sentence-text {
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  .cite {
+    font: 400 12px/1 var(--mono);
+    vertical-align: super;
+    margin-left: 2px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .sentence-tools {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 2px;
+  }
+
+  .sid {
+    display: none;
+    font: 12px/1 var(--mono);
+    color: var(--muted);
+  }
+
+  body.show-ids .sid { display: inline; }
+
+  .text-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 0 1px;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .text-button:disabled { color: var(--muted); border-color: var(--hairline); cursor: not-allowed; }
+
+  .state-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .state-line p { margin: 0; }
+  .state-line .text-button { color: var(--ink); }
+
+  .sources {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .source-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .source-item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 8px;
+    align-items: baseline;
+    font: 12px/1.6 var(--mono);
+  }
+
+  .source-n { color: var(--muted); }
+
+  .source-item a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-all;
+  }
+
+  .source-item { scroll-margin-top: 24px; }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    width: min(480px, 100vw);
+    padding: 24px;
+    overflow-y: auto;
+    background: var(--surface);
+    border-left: 1px solid var(--ink);
+  }
+
+  .drawer[hidden] { display: none; }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .drawer-head .label { margin: 0; }
+
+  .drawer-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .drawer-source {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .drawer-title {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .drawer-url {
+    font: 12px/1.5 var(--mono);
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-all;
+  }
+
+  .drawer-body {
+    font: 12px/1.7 var(--mono);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  mark.hit {
+    padding: 1px 0;
+    background: var(--ink);
+    color: var(--surface);
+    cursor: pointer;
+  }
+
+  mark.hit:focus-visible {
+    outline: 2px solid var(--surface);
+    outline-offset: -4px;
+  }
+
+  .sentence:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .masthead-inner { padding: 0 16px; min-height: 64px; }
+    .shell { padding: 0 16px 64px; }
+    .ask { padding-top: 40px; }
+    .toggle { min-height: 44px; padding: 0 12px; }
+    .ask-actions { flex-wrap: wrap; }
+    .primary { width: 100%; }
+    .hint { display: none; }
+    .chip { min-height: 44px; }
+    .sentence { flex-wrap: wrap; gap: 4px 16px; }
+    .sentence-tools { margin-left: auto; }
+    .text-button { min-height: 44px; }
+    .drawer { width: 100vw; padding: 16px; border-left: 0; }
+    .source-item { grid-template-columns: 28px 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#results">Skip to results</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="wordmark">RETRIEVAL</p>
+    <div class="toggles">
+      <button class="toggle" id="idsToggle" type="button" aria-pressed="false" disabled>IDs</button>
+      <button class="toggle" id="sourcesToggle" type="button" aria-expanded="false" aria-controls="drawer" disabled>Sources</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="ask" aria-labelledby="askLabel">
+    <h1 class="label" id="askLabel">Ask</h1>
+    <label class="sr-only" for="prompt">Question</label>
+    <textarea id="prompt" rows="1" maxlength="2000" placeholder="Ask a question that spans several sources." autofocus></textarea>
+    <div class="ask-actions">
+      <button class="primary" id="submit" type="button" disabled>Decompose &amp; Retrieve</button>
+      <span class="hint" aria-hidden="true">⌘↵</span>
+    </div>
+    <div class="examples" aria-label="Example questions">
+      <button class="chip" type="button" data-example="kids">kids</button>
+      <button class="chip" type="button" data-example="daily">daily</button>
+      <button class="chip" type="button" data-example="complex">complex</button>
+    </div>
+  </section>
+
+  <div class="results-block">
+    <h2 class="label" id="resultsLabel" hidden>Research prompts</h2>
+    <section class="results" id="results" aria-labelledby="resultsLabel" tabindex="-1"></section>
+  </div>
+
+  <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+
+  <section class="sources" id="sources" aria-labelledby="sourcesLabel" hidden>
+    <h2 class="label" id="sourcesLabel">Sources</h2>
+    <ol class="source-list" id="sourceList"></ol>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Source viewer" hidden></aside>
+
+<script>
+  const EXAMPLES = {
+    kids: 'Why is the sky blue and how do volcanoes work?',
+    daily: 'How do I fix a leaking faucet and what documents do I need for a passport?',
+    complex: 'Moving to Portugal with kids — healthcare, cost of living, schools',
+  }
+
+  const el = {
+    textarea: document.getElementById('prompt'),
+    submit: document.getElementById('submit'),
+    idsToggle: document.getElementById('idsToggle'),
+    sourcesToggle: document.getElementById('sourcesToggle'),
+    resultsLabel: document.getElementById('resultsLabel'),
+    results: document.getElementById('results'),
+    sources: document.getElementById('sources'),
+    sourceList: document.getElementById('sourceList'),
+    drawer: document.getElementById('drawer'),
+    status: document.getElementById('status'),
+    examples: Array.from(document.querySelectorAll('[data-example]')),
+  }
+
+  const state = {
+    sections: [],
+    corpus: [],
+    sources: [],
+    citation: new Map(),
+    running: null,
+    loading: false,
+    retrying: null,
+    error: false,
+    ids: false,
+    drawer: false,
+    activeSource: null,
+  }
+
+  const escapeHtml = (value) =>
+    String(value).replace(/[&<>"']/g, (character) => {
+      switch (character) {
+        case '&': return '&amp;'
+        case '<': return '&lt;'
+        case '>': return '&gt;'
+        case '"': return '&quot;'
+        default: return '&#39;'
+      }
+    })
+
+  function deriveCitations() {
+    const citation = new Map()
+    const sources = []
+
+    for (const section of state.sections) {
+      for (const sentence of section.sentences ?? []) {
+        if (citation.has(sentence.sourceId)) continue
+        const n = sources.length + 1
+        citation.set(sentence.sourceId, n)
+        sources.push({
+          n,
+          id: sentence.sourceId,
+          url: sentence.sourceUrl,
+          title: sentence.sourceTitle,
+        })
+      }
+    }
+
+    state.citation = citation
+    state.sources = sources
+  }
+
+  function renderSentence(sentence) {
+    const n = state.citation.get(sentence.sourceId) ?? 1
+    return `<li class="sentence" data-source="${escapeHtml(sentence.sourceId)}" data-sentence="${escapeHtml(sentence.id)}" tabindex="-1">
+      <p class="sentence-text">${escapeHtml(sentence.text)}<sup><a class="cite" href="#source-${n}" aria-label="Source ${n}">[${n}]</a></sup></p>
+      <span class="sentence-tools"><span class="sid">${escapeHtml(sentence.id)}</span><button class="text-button copy" type="button" data-copy="${escapeHtml(sentence.text)}">copy</button></span>
+    </li>`
+  }
+
+  function messageState(message, index) {
+    const disabled = state.retrying !== null ? ' disabled' : ''
+    return `<div class="state-line"><p>${message}</p><button class="text-button" type="button" data-action="retry" data-index="${index}"${disabled}>Retry</button></div>`
+  }
+
+  function renderSection(section, index) {
+    const headingId = `prompt-${index}`
+    let body
+    if (section.failed) {
+      body = messageState('The selector returned an unusable response.', index)
+    } else if (section.omitted) {
+      body = messageState('No valid sentences selected for this research prompt.', index)
+    } else {
+      body = `<ol class="sentences">${section.sentences.map(renderSentence).join('')}</ol>`
+    }
+
+    return `<section class="result" aria-labelledby="${headingId}">
+      <header class="result-head">
+        <span class="result-index" aria-hidden="true">${index + 1}</span>
+        <h2 id="${headingId}">${escapeHtml(section.prompt)}</h2>
+      </header>
+      ${body}
+    </section>`
+  }
+
+  function renderResults() {
+    const busy = state.loading || state.retrying !== null
+    const progress = busy
+      ? '<div class="progress" role="progressbar" aria-label="Retrieving"><span></span></div>'
+      : ''
+
+    if (state.loading && state.sections.length === 0) {
+      el.results.innerHTML = progress
+      return
+    }
+
+    if (state.error) {
+      el.results.innerHTML = `${progress}<div class="state-line"><p>The selector returned an unusable response.</p><button class="text-button" type="button" data-action="retry-all">Retry</button></div>`
+      return
+    }
+
+    if (state.sections.length === 0) {
+      el.results.innerHTML = ''
+      return
+    }
+
+    el.results.innerHTML = progress + state.sections.map(renderSection).join('')
+  }
+
+  function renderSources() {
+    const visible = state.sources.length > 0
+    el.sources.hidden = !visible
+    el.sourceList.innerHTML = visible
+      ? state.sources
+          .map(
+            (source) => `<li class="source-item" id="source-${source.n}" tabindex="-1">
+              <span class="source-n">[${source.n}]</span>
+              <a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.url)}</a>
+            </li>`,
+          )
+          .join('')
+      : ''
+  }
+
+  function highlightSource(source, selectedIds) {
+    let html = ''
+    let cursor = 0
+
+    for (const sentence of source.sentences ?? []) {
+      if (!selectedIds.has(sentence.id)) continue
+      const found = source.text.indexOf(sentence.text, cursor)
+      if (found === -1) continue
+      html += escapeHtml(source.text.slice(cursor, found))
+      html += `<mark class="hit" tabindex="0" role="button" data-source="${escapeHtml(source.id)}" data-sentence="${escapeHtml(sentence.id)}">${escapeHtml(sentence.text)}</mark>`
+      cursor = found + sentence.text.length
+    }
+
+    return html + escapeHtml(source.text.slice(cursor))
+  }
+
+  function renderDrawer() {
+    if (!state.drawer || state.sources.length === 0) {
+      el.drawer.hidden = true
+      el.drawer.innerHTML = ''
+      return
+    }
+
+    const source =
+      state.sources.find((item) => item.id === state.activeSource) ?? state.sources[0]
+    state.activeSource = source.id
+    const corpusItem = state.corpus.find((item) => item.id === source.id)
+    const selectedIds = new Set()
+
+    for (const section of state.sections) {
+      for (const sentence of section.sentences ?? []) {
+        if (sentence.sourceId === source.id) selectedIds.add(sentence.id)
+      }
+    }
+
+    const tabs = state.sources
+      .map(
+        (item) => `<button class="toggle" type="button" data-source-tab="${escapeHtml(item.id)}" aria-pressed="${item.id === source.id}">[${item.n}]</button>`,
+      )
+      .join('')
+
+    el.drawer.innerHTML = `<div class="drawer-head">
+        <h2 class="label">Sources</h2>
+        <button class="text-button drawer-close" type="button" data-action="close-drawer">Close</button>
+      </div>
+      <div class="drawer-tabs" aria-label="Retrieved sources">${tabs}</div>
+      <div class="drawer-source">
+        <p class="drawer-title">${escapeHtml(corpusItem?.title ?? source.title ?? '')}</p>
+        <a class="drawer-url" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.url)}</a>
+      </div>
+      <div class="drawer-body">${corpusItem ? highlightSource(corpusItem, selectedIds) : ''}</div>`
+    el.drawer.hidden = false
+  }
+
+  function syncControls() {
+    const hasSections = state.sections.length > 0
+    const hasSources = state.sources.length > 0
+
+    if (!hasSources) state.drawer = false
+
+    el.idsToggle.disabled = !hasSections
+    el.idsToggle.setAttribute('aria-pressed', String(state.ids))
+    el.sourcesToggle.disabled = !hasSources
+    el.sourcesToggle.setAttribute('aria-expanded', String(state.drawer && hasSources))
+    el.resultsLabel.hidden = !(state.loading || hasSections)
+    document.body.classList.toggle('show-ids', state.ids)
+  }
+
+  function syncSubmit() {
+    if (state.running) {
+      el.submit.textContent = 'Cancel'
+      el.submit.disabled = false
+      el.submit.setAttribute('aria-label', 'Cancel request')
+      return
+    }
+
+    el.submit.textContent = 'Decompose & Retrieve'
+    el.submit.disabled = el.textarea.value.trim().length === 0
+    el.submit.removeAttribute('aria-label')
+  }
+
+  function render() {
+    deriveCitations()
+    renderResults()
+    renderSources()
+    syncControls()
+    renderDrawer()
+    syncSubmit()
+  }
+
+  function announce(text) {
+    el.status.textContent = ''
+    window.setTimeout(() => {
+      el.status.textContent = text
+    }, 30)
+  }
+
+  function announceSuccess() {
+    const count = state.sections.reduce(
+      (total, section) => total + (section.failed ? 0 : (section.sentences ?? []).length),
+      0,
+    )
+    const sources = state.sources.length
+    if (count === 0) {
+      announce('No sentences selected.')
+      return
+    }
+    announce(
+      `${count} sentence${count === 1 ? '' : 's'} from ${sources} source${sources === 1 ? '' : 's'}.`,
+    )
+  }
+
+  function mergeCorpus(items) {
+    const merged = new Map(state.corpus.map((item) => [item.id, item]))
+    for (const item of items) {
+      if (item && typeof item.id === 'string') merged.set(item.id, item)
+    }
+    state.corpus = Array.from(merged.values())
+  }
+
+  function closeDrawer(restoreFocus) {
+    state.drawer = false
+    renderDrawer()
+    syncControls()
+    if (restoreFocus) el.sourcesToggle.focus()
+  }
+
+  async function runAll() {
+    if (state.running) return
+    const prompt = el.textarea.value.trim()
+    if (!prompt) return
+
+    const controller = new AbortController()
+    state.running = controller
+    state.loading = true
+    state.retrying = null
+    state.error = false
+    state.sections = []
+    state.corpus = []
+    state.sources = []
+    state.drawer = false
+    el.results.setAttribute('aria-busy', 'true')
+    render()
+
+    let outcome = 'failed'
+
+    try {
+      const response = await fetch('/research', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ prompt }),
+        signal: controller.signal,
+      })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const data = await response.json()
+      if (!data || !Array.isArray(data.sections) || !Array.isArray(data.corpus)) {
+        throw new Error('Unusable response')
+      }
+      state.sections = data.sections
+      mergeCorpus(data.corpus)
+      outcome = 'success'
+    } catch (error) {
+      if (error && error.name === 'AbortError') {
+        outcome = 'cancelled'
+      } else {
+        state.error = true
+        console.error(error)
+      }
+    } finally {
+      state.running = null
+      state.loading = false
+      state.retrying = null
+      el.results.setAttribute('aria-busy', 'false')
+      render()
+      if (outcome === 'success') announceSuccess()
+      else if (outcome === 'cancelled') announce('Cancelled.')
+      else announce('Request failed.')
+    }
+  }
+
+  async function retrySection(index) {
+    if (state.running) return
+    const section = state.sections[index]
+    if (!section || Number.isNaN(index)) return
+
+    const controller = new AbortController()
+    state.running = controller
+    state.retrying = index
+    state.error = false
+    el.results.setAttribute('aria-busy', 'true')
+    render()
+
+    let outcome = 'failed'
+
+    try {
+      const response = await fetch('/research', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          prompt: el.textarea.value.trim(),
+          researchPrompt: section.prompt,
+        }),
+        signal: controller.signal,
+      })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const data = await response.json()
+      const replacement = Array.isArray(data.sections) ? data.sections[0] : null
+      if (!replacement) throw new Error('Unusable response')
+      state.sections[index] = replacement
+      if (Array.isArray(data.corpus)) mergeCorpus(data.corpus)
+      outcome = 'success'
+    } catch (error) {
+      if (error && error.name === 'AbortError') {
+        state.sections[index] = { ...section }
+        outcome = 'cancelled'
+      } else {
+        state.sections[index] = { ...section, failed: true }
+        console.error(error)
+      }
+    } finally {
+      state.running = null
+      state.retrying = null
+      el.results.setAttribute('aria-busy', 'false')
+      render()
+      if (outcome === 'success') announceSuccess()
+      else if (outcome === 'cancelled') announce('Cancelled.')
+      else announce('Request failed.')
+    }
+  }
+
+  function jumpToSentence(mark) {
+    const sourceId = mark.dataset.source
+    const sentenceId = mark.dataset.sentence
+    closeDrawer(false)
+    if (!sourceId || !sentenceId) return
+    const row = document.querySelector(
+      `.sentence[data-source="${CSS.escape(sourceId)}"][data-sentence="${CSS.escape(sentenceId)}"]`,
+    )
+    if (!row) return
+    row.scrollIntoView({ block: 'center' })
+    row.focus({ preventScroll: true })
+  }
+
+  async function copySentence(button) {
+    const text = button.getAttribute('data-copy') ?? ''
+    if (!text) return
+    try {
+      await navigator.clipboard.writeText(text)
+      button.textContent = 'copied'
+      window.setTimeout(() => {
+        if (button.isConnected) button.textContent = 'copy'
+      }, 1200)
+    } catch {
+      announce('Copy failed.')
+    }
+  }
+
+  function grow() {
+    const max = Math.round(window.innerHeight * 0.4)
+    el.textarea.style.height = 'auto'
+    const next = Math.min(el.textarea.scrollHeight, max)
+    el.textarea.style.height = `${Math.max(next, 112)}px`
+    el.textarea.style.overflowY = el.textarea.scrollHeight > max ? 'auto' : 'hidden'
+  }
+
+  el.submit.addEventListener('click', () => {
+    if (state.running) {
+      state.running.abort()
+      return
+    }
+    runAll()
+  })
+
+  el.textarea.addEventListener('input', () => {
+    grow()
+    syncSubmit()
+  })
+
+  el.textarea.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+      event.preventDefault()
+      if (!state.running) runAll()
+    }
+  })
+
+  el.idsToggle.addEventListener('click', () => {
+    state.ids = !state.ids
+    syncControls()
+  })
+
+  el.sourcesToggle.addEventListener('click', () => {
+    if (state.drawer) {
+      closeDrawer(true)
+      return
+    }
+    state.drawer = true
+    state.activeSource = state.sources[0]?.id ?? null
+    renderDrawer()
+    syncControls()
+    window.requestAnimationFrame(() => {
+      el.drawer.querySelector('.drawer-close')?.focus()
+    })
+  })
+
+  for (const chip of el.examples) {
+    chip.addEventListener('click', () => {
+      el.textarea.value = EXAMPLES[chip.dataset.example] ?? ''
+      grow()
+      syncSubmit()
+      el.textarea.focus()
+    })
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target.closest('button, a, mark') : null
+    if (!target) return
+
+    if (target.matches('[data-action="retry"]')) {
+      retrySection(Number(target.dataset.index))
+      return
+    }
+    if (target.matches('[data-action="retry-all"]')) {
+      runAll()
+      return
+    }
+    if (target.matches('[data-action="close-drawer"]')) {
+      closeDrawer(true)
+      return
+    }
+    if (target.matches('[data-source-tab]')) {
+      const id = target.dataset.sourceTab
+      if (!id) return
+      state.activeSource = id
+      renderDrawer()
+      syncControls()
+      window.requestAnimationFrame(() => {
+        el.drawer.querySelector(`[data-source-tab="${CSS.escape(id)}"]`)?.focus()
+      })
+      return
+    }
+    if (target.matches('.copy')) {
+      copySentence(target)
+      return
+    }
+    if (target.matches('.cite')) {
+      if (state.drawer) closeDrawer(false)
+      return
+    }
+    if (target.matches('mark.hit')) {
+      jumpToSentence(target)
+    }
+  })
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && state.drawer) {
+      closeDrawer(true)
+      return
+    }
+    if (
+      (event.key === 'Enter' || event.key === ' ') &&
+      event.target instanceof Element &&
+      event.target.matches('mark.hit')
+    ) {
+      event.preventDefault()
+      jumpToSentence(event.target)
+    }
+  })
+
+  window.addEventListener('resize', grow)
+
+  grow()
+  syncSubmit()
+  syncControls()
+</script>
+</body>
+</html>

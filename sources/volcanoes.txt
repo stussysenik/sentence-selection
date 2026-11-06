@@ -1,0 +1,17 @@
+---
+url: https://www.usgs.gov/programs/VHP/about-volcanoes
+title: How volcanoes work
+---
+A volcano is an opening in Earth's crust where molten rock, ash, and gas escape to the surface.
+Magma forms deep underground when rock melts under intense heat and pressure.
+Because magma is less dense than the surrounding rock, it rises toward the surface.
+Once magma reaches the surface it is called lava.
+The style of an eruption depends on how much gas the magma holds and how easily it flows.
+Thin, runny lava tends to produce gentle flows rather than violent explosions.
+Thick, sticky magma traps gas until pressure builds and the eruption becomes explosive.
+Shield volcanoes are broad, gently sloping mountains built by many fluid lava flows.
+Stratovolcanoes are steep cones made of alternating layers of lava and ash.
+Calderas form when a volcano collapses after a very large eruption.
+Most volcanoes occur along plate boundaries where tectonic plates pull apart or push together.
+The Ring of Fire is a belt around the Pacific Ocean that contains many of the world's active volcanoes.
+Scientists monitor earthquakes, ground swelling, and gas emissions to forecast eruptions.
